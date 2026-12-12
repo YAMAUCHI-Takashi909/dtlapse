@@ -1,0 +1,41 @@
+{
+ "operation": "highlights",
+ "iopdata": [
+  {
+   "modversion": 2,
+   "iop_order": 4.0,
+   "smooth": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "cformat": "iffff"
+  },
+  {
+   "modversion": 4,
+   "iop_order": 4.0,
+   "smooth": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "cformat": "ifffffiiffif"
+  }
+ ],
+ "help": "Smoothing for the highlight reconstruction module. The parameters are mode, blendL, blendC, blendh and clip.",
+ "license": "GPL-3.0-or-later",
+ "copyright": [
+  "2020 Jochen Keil <jochen.keil@gmail.com>"
+ ]
+}
