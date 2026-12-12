@@ -531,8 +531,9 @@ Recommended sequence:
    `.xmp` files on exit.
 5. Run dtlapse on the XMP sidecars, e.g.
    `dtlapse exposure --xmps (Get-ChildItem raw\*.xmp).FullName`
-   in PowerShell (add `--dry-run` first to check without writing).
-6. Start darktable in memory-library mode again and re-import the
+   in PowerShell
+    (add `--dry-run` first to check without writing).
+7. Start darktable in memory-library mode again and re-import the
    raw files. The interpolated values are read from the updated XMP
    sidecars; the appended history items appear with the name
    `dtlapse` in the history panel.
