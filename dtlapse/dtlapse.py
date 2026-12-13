@@ -189,7 +189,9 @@ def main():
         parser_iop.add_argument('--plot', dest='plot', action='store_true',
                 help=args_help.plot)
         parser_iop.add_argument('--xmps', dest='xmps', type=str, nargs='+',
-                required=True, help=args_help.xmps)
+                required=False, help=args_help.xmps)
+        parser_iop.add_argument('--xmp-folder', dest='xmp_folder', type=str,
+                help='folder containing XMP files (sorted by name)')
         parser_iop.add_argument('--keyframes', dest='keyframes', type=str,
                 nargs='+', help=args_help.keyframes)
         parser_iop.add_argument('--keyframe-tag', dest='keyframe_tag', type=str,
@@ -205,6 +207,22 @@ def main():
     args = parser.parse_args()
 
     picture_xmps = args.xmps
+    if args.xmp_folder:
+        if picture_xmps:
+            die('Give either --xmps or --xmp-folder, not both.')
+        if not os.path.isdir(args.xmp_folder):
+            die('XMP folder not found: ' + args.xmp_folder)
+        picture_xmps = sorted(glob.glob(os.path.join(args.xmp_folder, '*.xmp')))
+        if not picture_xmps:
+            die('No XMP files in folder: ' + args.xmp_folder)
+    elif picture_xmps:
+        expanded = []
+        for pattern in picture_xmps:
+            matches = sorted(glob.glob(pattern))
+            expanded.extend(matches if matches else [pattern])
+        picture_xmps = expanded
+    else:
+        die('Give --xmps or --xmp-folder.')
     keyframe_xmps = args.keyframes
 
     for xmp in picture_xmps + (keyframe_xmps or []):
@@ -342,8 +360,8 @@ def main():
         plt.show()
         exit()
 
-    # backup xmp files if not disabled
-    if not args.no_backup:
+    # backup xmp files if not disabled (never on dry-run)
+    if not args.no_backup and not args.dry_run:
         for xmp in picture_xmps:
             shutil.copy2(xmp, xmp + '.bkp')
 

@@ -43,7 +43,7 @@ Plot a graph for fine tuning parameters. XMPs will not be modified.
 
 xmps = \
 '''
-XMP files. Mandatory.
+XMP files (wildcards expanded by dtlapse). Either this or --xmp-folder is required.
 '''
 
 keyframes = \

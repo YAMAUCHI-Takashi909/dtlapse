@@ -353,7 +353,7 @@ $ darktable . # or ..
 > **Warning:** The package on [PyPI](https://pypi.org/project/dtlapse/)
 > (version 1.0.1, 2020) is the old pre-fork release and does not support
 > current darktable. Do **not** `pip install dtlapse` from PyPI.
-> This fork (1.1.0) is installed from source, see below.
+> This fork (1.1.1) is installed from source, see below.
 
 ```
 git clone <this repository>
@@ -380,11 +380,13 @@ keyframes; with two keyframes use `--interpolation linear`). Then, with
 the XMP sidecars in a `raw` subfolder, run for example:
 
 ```powershell
-dtlapse exposure --xmps (Get-ChildItem raw\*.xmp).FullName --dry-run
+dtlapse exposure --xmp-folder raw --dry-run
 ```
 
-PowerShell does not expand `raw\*.xmp` by itself, hence the
-`Get-ChildItem` form above. `--dry-run` checks everything without
+`--xmp-folder` reads all `*.xmp` files in the folder, sorted by name.
+This avoids the command-line length limit when there are many frames.
+Alternatively `--xmps` takes a file list, and wildcards in it are
+expanded by dtlapse itself. `--dry-run` checks everything without
 modifying the XMP files; remove it to write the interpolated values.
 Afterwards remove the images from darktable's database and re-import
 them so the updated XMP sidecars are read (see Fork notes below).
@@ -450,7 +452,8 @@ python3 -m twine upload --repository testpypi dist/*
 | `--dry-run` | Do not modify XMP files. |
 | `--no-backup` | By default all XMP files will be copied to a new file with the suffix "*.bkp".  Use this flag to disable this behaviour. |
 | `--plot` | Plot a graph for fine tuning parameters. XMPs will not be modified. |
-| `--xmps` | XMP files. Mandatory. |
+| `--xmps` | XMP files (wildcards expanded by dtlapse). Either this or `--xmp-folder` is required. |
+| `--xmp-folder` | Folder containing XMP files, read sorted by name. |
 | `--keyframes` | A list of XMP files which serve as keyframes. If this is used, keyframe tags will be ignored, even if specified with the --keyframe-tag switch. |
 | `--keyframe-tag` | Tag used for selecting Keyframes. Default: "Keyframe". |
 | `--interpolation` | Interpolation method. One of linear, nearest, zero, slinear, quadratic, cubic, previous, next. See scipy.interpolate.interp1d documentation for details.  Default: quadratic. |
