@@ -438,9 +438,9 @@ python3 -m twine upload --repository testpypi dist/*
 | graduatednd | Smoothing for the graduatednd module. The parameters are density, hardness, rotation, offset, hue and saturation. |
 | toneequal | Smoothing for the tone equalizer module. The 9 exposure parameters are smoothed, masking parameters are copied. |
 | hotpixels | Copy hot pixels module settings. |
-| hazeremoval | Copy haze removal module settings. The parameters are strength and distance |
+| hazeremoval | Smoothing for the haze removal module. The parameters are strength and distance. |
 | demosaic | Copy demosaic module settings. |
-| highlights | Copy highlight module settings. |
+| highlights | Smoothing for the highlights module. |
 | lens | Copy lens correction module settings. |
 
 #### Parameters
@@ -531,9 +531,8 @@ Recommended sequence:
    `.xmp` files on exit.
 5. Run dtlapse on the XMP sidecars, e.g.
    `dtlapse exposure --xmps (Get-ChildItem raw\*.xmp).FullName`
-   in PowerShell
-    (add `--dry-run` first to check without writing).
-7. Start darktable in memory-library mode again and re-import the
+   in PowerShell (add `--dry-run` first to check without writing).
+6. Start darktable in memory-library mode again and re-import the
    raw files. The interpolated values are read from the updated XMP
    sidecars; the appended history items appear with the name
    `dtlapse` in the history panel.
