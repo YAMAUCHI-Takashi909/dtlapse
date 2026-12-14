@@ -79,11 +79,8 @@ chosen by the author. Since json does not allow comments please use this format:
 
 #### Donating
 
-Note (fork): donations go to the original author, Jochen Keil, as before.
-
-If you like this work, find it useful and would like to donate please use Paypal
-(jochen.keil@gmail.com) or contact me for other means. Thank you very much in
-advance!
+The donation link to the original author has been removed at his request,
+as he is no longer actively involved in maintaining this fork.
 
 #### Commercial use
 
@@ -353,7 +350,7 @@ $ darktable . # or ..
 > **Warning:** The package on [PyPI](https://pypi.org/project/dtlapse/)
 > (version 1.0.1, 2020) is the old pre-fork release and does not support
 > current darktable. Do **not** `pip install dtlapse` from PyPI.
-> This fork (1.1.2) is installed from source, see below.
+> This fork (1.1.1) is installed from source, see below.
 
 ```
 git clone <this repository>
@@ -533,8 +530,9 @@ Recommended sequence:
    darktable's preferences so the edits and tags are written to the
    `.xmp` files on exit.
 5. Run dtlapse on the XMP sidecars, e.g.
-   `dtlapse exposure --xmps (Get-ChildItem raw\*.xmp).FullName`
-   in PowerShell (add `--dry-run` first to check without writing).
+   `dtlapse exposure --xmp-folder .\raw`
+   in PowerShell 
+   (add `--dry-run` first to check without writing).
 6. Start darktable in memory-library mode again and re-import the
    raw files. The interpolated values are read from the updated XMP
    sidecars; the appended history items appear with the name
