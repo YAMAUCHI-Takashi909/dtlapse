@@ -6,7 +6,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
         name='dtlapse',
-        version='1.1.1',
+        version='1.1.2',
         author='Jochen Keil',
         author_email='jochen.keil@gmail.com',
         description='Create smooth timelapse videos with darktable',

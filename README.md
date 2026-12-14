@@ -353,7 +353,7 @@ $ darktable . # or ..
 > **Warning:** The package on [PyPI](https://pypi.org/project/dtlapse/)
 > (version 1.0.1, 2020) is the old pre-fork release and does not support
 > current darktable. Do **not** `pip install dtlapse` from PyPI.
-> This fork (1.1.1) is installed from source, see below.
+> This fork (1.1.2) is installed from source, see below.
 
 ```
 git clone <this repository>

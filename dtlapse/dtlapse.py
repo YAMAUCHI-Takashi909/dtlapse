@@ -40,7 +40,7 @@ def find_history(root):
         return items[0]
 
 def get_modversion(operation, xmp):
-    with open(xmp) as f:
+    with open(xmp, 'rb') as f:
         history = find_history(ET.parse(f).getroot())
         for item in history[0]:
             for tag, value in item.attrib.items():
@@ -59,7 +59,10 @@ def get_description(root):
 
 def get_tags(root):
     tags = []
-    desc = get_description(root)
+    try:
+        desc = get_description(root)
+    except ValueError:
+        return tags
     for subject in desc.findall('dc:subject', ns):
         for bag in subject.findall('rdf:Bag', ns):
             for li in bag.findall('rdf:li', ns):
@@ -110,7 +113,7 @@ def build_iop_element(iop, num, params, history=None):
 def write_xmp_files(iop, new_params, xmp_files, dry_run=False):
     for n, xmp_file in enumerate(xmp_files):
         try:
-            with open(xmp_file) as xmp:
+            with open(xmp_file, 'rb') as xmp:
                 tree = ET.parse(xmp)
         except ET.ParseError as e:
             die('Malformed XMP file: ' + xmp_file + ' (' + str(e) + ')')
@@ -133,7 +136,7 @@ def write_xmp_files(iop, new_params, xmp_files, dry_run=False):
         history[0].append(element)
         if not dry_run:
             try:
-                tree.write(xmp_file)
+                tree.write(xmp_file, encoding='utf-8', xml_declaration=True)
             except OSError as e:
                 die('Cannot write XMP file: ' + xmp_file + ' (' + str(e) + ')')
 
@@ -143,7 +146,7 @@ def die(message):
 
 def parse_xmp(path):
     try:
-        with open(path) as f:
+        with open(path, 'rb') as f:
             return ET.parse(f).getroot()
     except FileNotFoundError:
         die('XMP file not found: ' + path)
