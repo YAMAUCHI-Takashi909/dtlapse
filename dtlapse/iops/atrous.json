@@ -80,6 +80,7 @@
  "help": "Smoothing for the atrous (contrast equalizer) module. The parameters are internal.",
  "license": "GPL-3.0-or-later",
  "copyright": [
-  "2020 Jochen Keil <jochen.keil@gmail.com>"
+  "2020 Jochen Keil <jochen.keil@gmail.com>",
+  "2026 Shiro"
  ]
 }

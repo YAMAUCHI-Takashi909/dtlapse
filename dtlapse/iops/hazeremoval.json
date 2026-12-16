@@ -25,6 +25,7 @@
  "help": "Smoothing for the haze removal  module. The parameters are strength and distance.",
  "license": "GPL-3.0-or-later",
  "copyright": [
-  "2020 Jordan Neumeyer <jdneumeyer@gmail.com>"
+  "2020 Jordan Neumeyer <jdneumeyer@gmail.com>",
+  "2026 Shiro"
  ]
 }

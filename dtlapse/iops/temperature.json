@@ -28,6 +28,7 @@
  "help": "Smoothing for the temperature (white balance) module. The parameters temperature coefficients.",
  "license": "GPL-3.0-or-later",
  "copyright": [
-  "2020 Jochen Keil <jochen.keil@gmail.com>"
+  "2020 Jochen Keil <jochen.keil@gmail.com>",
+  "2026 Shiro"
  ]
 }

@@ -299,6 +299,7 @@
  "help": "Copy lens correction module settings.",
  "license": "GPL-3.0-or-later",
  "copyright": [
-  "2020 Jordan Neumeyer <jdneumeyer@gmail.com>"
+  "2020 Jordan Neumeyer <jdneumeyer@gmail.com>",
+  "2026 Shiro"
  ]
 }

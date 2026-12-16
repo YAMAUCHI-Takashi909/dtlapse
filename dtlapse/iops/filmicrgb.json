@@ -47,6 +47,7 @@
  "help": "Smoothing for the filmicrgb module. The parameters are grey point source, black point source, white point source, security factor, grey point target, black point target, white point target, output power, latitude, contrast, saturation, balance and color preservation",
  "license": "GPL-3.0-or-later",
  "copyright": [
-  "2020 Jochen Keil <jochen.keil@gmail.com>"
+  "2020 Jochen Keil <jochen.keil@gmail.com>",
+  "2026 Shiro"
  ]
 }
