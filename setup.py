@@ -6,13 +6,13 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
         name='dtlapse',
-        version='1.1.2',
-        author='Jochen Keil',
-        author_email='jochen.keil@gmail.com',
+        version=open('version.txt').read().strip(),
+        author='YAMAUCHI Takashi',
+        # original author: Jochen Keil
         description='Create smooth timelapse videos with darktable',
         long_description=long_description,
         long_description_content_type='text/markdown',
-        url='https://gitlab.com/jochen.keil/dtlapse',
+        url='https://github.com/YAMAUCHI-Takashi909/dtlapse',
         packages=setuptools.find_packages(),
         classifiers=[
             'Programming Language :: Python :: 3',
