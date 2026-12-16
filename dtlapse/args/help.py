@@ -32,8 +32,9 @@ Do not modify XMP files.
 
 no_backup = \
 '''
-By default all XMP files will be copied to a new file with the suffix "*.bkp".
-Use this flag to disable this behaviour.
+By default all XMP files will be copied to a file with the suffix "*.bkp"
+before writing. An existing "*.bkp" is never overwritten, so it preserves
+the original XMP. Use this flag to disable this behaviour.
 '''
 
 plot = \

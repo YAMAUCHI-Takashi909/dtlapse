@@ -109,28 +109,42 @@ def build_iop_element(iop, num, params, history=None):
                      , DT + "params": params
                      })
 
+def load_xmp_tree(xmp_file):
+    try:
+        with open(xmp_file, 'rb') as xmp:
+            tree = ET.parse(xmp)
+    except ET.ParseError as e:
+        die('Malformed XMP file: ' + xmp_file + ' (' + str(e) + ')')
+    except OSError as e:
+        die('Cannot read XMP file: ' + xmp_file + ' (' + str(e) + ')')
+    try:
+        find_history(tree.getroot())
+    except (ValueError, IndexError):
+        die('Malformed XMP file (no history): ' + xmp_file)
+    return tree
+
 # new_params: list of base64 encoded parameters
 def write_xmp_files(iop, new_params, xmp_files, dry_run=False):
+    # Validate every file before writing any, so a malformed file
+    # partway through does not leave a half-written set.
+    for xmp_file in xmp_files:
+        load_xmp_tree(xmp_file)
     for n, xmp_file in enumerate(xmp_files):
-        try:
-            with open(xmp_file, 'rb') as xmp:
-                tree = ET.parse(xmp)
-        except ET.ParseError as e:
-            die('Malformed XMP file: ' + xmp_file + ' (' + str(e) + ')')
-        except OSError as e:
-            die('Cannot read XMP file: ' + xmp_file + ' (' + str(e) + ')')
+        tree = load_xmp_tree(xmp_file)
         root = tree.getroot()
-        try:
-            history = find_history(root)
-        except (ValueError, IndexError):
-            die('Malformed XMP file (no history): ' + xmp_file)
-        num = None
+        history = find_history(root)
+        # Derive num and history_end from the actual history count,
+        # not by incrementing the stored history_end: if history_end
+        # lags behind the count, incrementing it leaves the appended
+        # item outside the selected history and darktable ignores it.
+        num = len(history[0])
+        found = False
         for item in root[0]:
-            for tag, value in item.attrib.items():
-                if tag == '{' + ns['darktable'] + '}' + 'history_end':
-                    num = value
-                    item.attrib[tag] = str(int(value) + 1)
-        if num is None:
+            tag = '{' + ns['darktable'] + '}' + 'history_end'
+            if tag in item.attrib:
+                item.attrib[tag] = str(num + 1)
+                found = True
+        if not found:
             die('Malformed XMP file (no history_end): ' + xmp_file)
         element = build_iop_element(iop, num, new_params[n], history)
         history[0].append(element)
@@ -363,10 +377,18 @@ def main():
         plt.show()
         exit()
 
-    # backup xmp files if not disabled (never on dry-run)
+    # validate every file before creating backups or writing, so a
+    # malformed file does not leave .bkp files behind for a run that
+    # never happened
+    for xmp in picture_xmps:
+        load_xmp_tree(xmp)
+
+    # backup xmp files if not disabled (never on dry-run); keep an
+    # existing .bkp, it holds the state before the first run
     if not args.no_backup and not args.dry_run:
         for xmp in picture_xmps:
-            shutil.copy2(xmp, xmp + '.bkp')
+            if not os.path.exists(xmp + '.bkp'):
+                shutil.copy2(xmp, xmp + '.bkp')
 
     picture_new_cparams = []
 
@@ -375,6 +397,12 @@ def main():
     # [[P1, P1, ..], [P2, P2, ..], [P3, P3, ..], ..]
     # -> [[P1, P2, P3, ..], [P1, P2, P3, ..]
     for ps in zip(*ys):
+        ps = list(ps)
+        # exposure: turn off compensate_exposure_bias (index 5 in
+        # modversion 6+), otherwise darktable ignores the exposure
+        # value we write and the interpolation has no effect.
+        if iop.operation == 'exposure' and len(ps) > 5:
+            ps[5] = 0
         picture_new_cparams.append(str(xcoder.encode(iop.cformat, *ps), 'utf-8'))
 
     write_xmp_files(iop, picture_new_cparams, picture_xmps, args.dry_run)

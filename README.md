@@ -77,19 +77,6 @@ chosen by the author. Since json does not allow comments please use this format:
 }
 ```
 
-#### Donating
-
-The donation link to the original author has been removed at his request,
-as he is no longer actively involved in maintaining this fork.
-
-#### Commercial use
-
-For commercial use, please contact me (jochen.keil@gmail.com) for custom license
-terms.
-
-This does not affect the use of this software for commercial video or photo
-projects or monetization on YouTube, etc. I would appreciate proper attribution
-and a donation though.
 
 ## Motivational Example
 
@@ -174,7 +161,9 @@ $ dtlapse temperature --xmps ${my_xmps}
 
 *DtLapse* will now write the calculated values to the XMP files. If you did not
 specify the `--no-backup` option then every XMP will be copied with a `.bkp`
-suffix.
+suffix. An existing `.bkp` file is never overwritten, so it keeps the
+original XMP from before the first dtlapse run, even when several modules
+are applied one after another.
 
 Repeat this for every module you've made modifications with and which is
 supported by *dtLapse*. For a list of supported modules run `dtlapse --help` or
@@ -350,7 +339,7 @@ $ darktable . # or ..
 > **Warning:** The package on [PyPI](https://pypi.org/project/dtlapse/)
 > (version 1.0.1, 2020) is the old pre-fork release and does not support
 > current darktable. Do **not** `pip install dtlapse` from PyPI.
-> This fork (1.1.1) is installed from source, see below.
+> Version 1.1.0 and later are installed from source, see below.
 
 ```
 git clone <this repository>
@@ -423,31 +412,31 @@ python3 -m twine upload --repository testpypi dist/*
 ## Reference
 #### Modules
 
-| Module | Description |
-| --- | --- |
-| atrous | Smoothing for the atrous (contrast equalizer) module. |
-| temperature | Smoothing for the temperature (white balance) module. The parameters temperature coefficients. |
-| rgbcurve | Smoothing for the rgbcurve module. The parameters are the actual nodes for each curve (120 floats), number of nodes per curve (3 ints), curve type (3 ints), autoscale, middle grey scaling and color preservation. |
-| colorbalance | Smoothing for the colorbalance module. The parameters are mode, lift[4], gamma[4], gain[4], saturation, contrast, grey and saturation_out. |
-| vibrance | Smoothing for the vibrance module. The only parameter is the amount.
-| velvia | Smoothing for the velvia module. The parameters are strength and bias. |
-| bilat | Smoothing for the bilat (local contrast) module. The parameters are mode, sigma_r, sigma_s, detail and midtone. |
-| exposure | Smoothing for the exposure module. The parameters are mode (auto/manual), black point, exposure, deflicker percentile and deflicker target level. |
-| filmicrgb | Smoothing for the filmicrgb module. The parameters are grey point source, black point source, white point source, security factor, grey point target, black point target, white point target, output power, latitude, contrast, saturation, balance and color preservation |
-| graduatednd | Smoothing for the graduatednd module. The parameters are density, hardness, rotation, offset, hue and saturation. |
-| toneequal | Smoothing for the tone equalizer module. The 9 exposure parameters are smoothed, masking parameters are copied. |
-| hotpixels | Copy hot pixels module settings. |
-| hazeremoval | Smoothing for the haze removal module. The parameters are strength and distance. |
-| demosaic | Copy demosaic module settings. |
-| highlights | Smoothing for the highlights module. |
-| lens | Copy lens correction module settings. |
+| Module | Supported modversions | Description |
+| --- | --- | --- |
+| atrous | 1, 2 | Smoothing for the atrous (contrast equalizer) module. |
+| temperature | 3, 4 | Smoothing for the temperature (white balance) module. The parameters temperature coefficients. |
+| rgbcurve | 1 | Smoothing for the rgbcurve module. The parameters are the actual nodes for each curve (120 floats), number of nodes per curve (3 ints), curve type (3 ints), autoscale, middle grey scaling and color preservation. |
+| colorbalance | 3 | Smoothing for the colorbalance module. The parameters are mode, lift[4], gamma[4], gain[4], saturation, contrast, grey and saturation_out. |
+| vibrance | 2 | Smoothing for the vibrance module. The only parameter is the amount. |
+| velvia | 2 | Smoothing for the velvia module. The parameters are strength and bias. |
+| bilat | 1, 3 | Smoothing for the bilat (local contrast) module. The parameters are mode, sigma_r, sigma_s, detail and midtone. |
+| exposure | 5, 6, 7 | Smoothing for the exposure module. The parameters are mode (auto/manual), black point, exposure, deflicker percentile and deflicker target level. |
+| filmicrgb | 1, 6 | Smoothing for the filmicrgb module. The parameters are grey point source, black point source, white point source, security factor, grey point target, black point target, white point target, output power, latitude, contrast, saturation, balance and color preservation |
+| graduatednd | 1 | Smoothing for the graduatednd module. The parameters are density, hardness, rotation, offset, hue and saturation. |
+| toneequal | 2 | Smoothing for the tone equalizer module. The 9 exposure parameters are smoothed, masking parameters are copied. |
+| hotpixels | 1 | Copy hot pixels module settings. |
+| hazeremoval | 1, 3 | Smoothing for the haze removal module. The parameters are strength and distance. |
+| demosaic | 3, 6 | Copy demosaic module settings. |
+| highlights | 2, 4 | Smoothing for the highlights module. |
+| lens | 5, 10 | Copy lens correction module settings. |
 
 #### Parameters
 
 | Parameter | Description |
 | --- | --- |
 | `--dry-run` | Do not modify XMP files. |
-| `--no-backup` | By default all XMP files will be copied to a new file with the suffix "*.bkp".  Use this flag to disable this behaviour. |
+| `--no-backup` | By default all XMP files will be copied to a file with the suffix "*.bkp" before writing. An existing "*.bkp" is never overwritten, so it preserves the original XMP. Use this flag to disable this behaviour. |
 | `--plot` | Plot a graph for fine tuning parameters. XMPs will not be modified. |
 | `--xmps` | XMP files (wildcards expanded by dtlapse). Either this or `--xmp-folder` is required. |
 | `--xmp-folder` | Folder containing XMP files, read sorted by name. |
@@ -463,28 +452,14 @@ python3 -m twine upload --repository testpypi dist/*
 ## Fork notes: darktable 5.6.2 support (2026-12)
 
 This is a refreshed fork of dtlapse, updated for current darktable.
-The original README above is unchanged; this section documents the fork.
 
 ### Supported darktable version
 
 Module parameter definitions have been updated and verified against
-darktable 5.6.2. The following module modversions are now supported
-(old modversions remain supported as before):
+darktable 5.6.2. Supported modversions for every module are listed
+in the Reference section above (old modversions remain supported
+as before).
 
-| Module | Added modversion |
-| --- | --- |
-| atrous (contrast equalizer) | 2 |
-| demosaic | 6 |
-| exposure | 7 |
-| filmicrgb | 6 |
-| hazeremoval | 3 |
-| highlights | 4 |
-| lens | 10 |
-| temperature (white balance) | 4 |
-
-The remaining modules (bilat, colorbalance, graduatednd, hotpixels,
-rgbcurve, toneequal, velvia, vibrance) already matched darktable 5.6.2
-and are unchanged.
 
 ### Write-back: copy-append
 
@@ -494,6 +469,10 @@ copies the module's last history item (including `blendop_params`,
 it to the history stack. The appended item's `multi_name` is set to
 `dtlapse` so interpolated entries are easy to identify in darktable's
 history panel, and the original history is preserved for rollback.
+`history_end` is set from the actual history count so the appended item
+is always the selected one. For the exposure module, "compensate camera
+exposure bias" is forced off in the appended item: while it is on,
+darktable applies 0 EV and ignores the interpolated exposure value.
 
 ### Recommended workflow: darktable without its database
 
@@ -530,9 +509,8 @@ Recommended sequence:
    darktable's preferences so the edits and tags are written to the
    `.xmp` files on exit.
 5. Run dtlapse on the XMP sidecars, e.g.
-   `dtlapse exposure --xmp-folder .\raw`
-   in PowerShell 
-   (add `--dry-run` first to check without writing).
+   `dtlapse exposure --xmps (Get-ChildItem raw\*.xmp).FullName`
+   in PowerShell (add `--dry-run` first to check without writing).
 6. Start darktable in memory-library mode again and re-import the
    raw files. The interpolated values are read from the updated XMP
    sidecars; the appended history items appear with the name
