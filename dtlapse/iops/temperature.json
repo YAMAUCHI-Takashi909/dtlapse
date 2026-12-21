@@ -23,6 +23,19 @@
     false
    ],
    "cformat": "ffffi"
+  },
+  {
+   "modversion": 5,
+   "iop_order": 3.0,
+   "smooth": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "cformat": "ffffii"
   }
  ],
  "help": "Smoothing for the temperature (white balance) module. The parameters temperature coefficients.",

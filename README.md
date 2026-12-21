@@ -415,7 +415,7 @@ python3 -m twine upload --repository testpypi dist/*
 | Module | Supported modversions | Description |
 | --- | --- | --- |
 | atrous | 1, 2 | Smoothing for the atrous (contrast equalizer) module. |
-| temperature | 3, 4 | Smoothing for the temperature (white balance) module. The parameters temperature coefficients. |
+| temperature | 3, 4, 5 | Smoothing for the temperature (white balance) module. The parameters temperature coefficients. |
 | rgbcurve | 1 | Smoothing for the rgbcurve module. The parameters are the actual nodes for each curve (120 floats), number of nodes per curve (3 ints), curve type (3 ints), autoscale, middle grey scaling and color preservation. |
 | colorbalance | 3 | Smoothing for the colorbalance module. The parameters are mode, lift[4], gamma[4], gain[4], saturation, contrast, grey and saturation_out. |
 | vibrance | 2 | Smoothing for the vibrance module. The only parameter is the amount. |
@@ -427,8 +427,8 @@ python3 -m twine upload --repository testpypi dist/*
 | toneequal | 2 | Smoothing for the tone equalizer module. The 9 exposure parameters are smoothed, masking parameters are copied. |
 | hotpixels | 1 | Copy hot pixels module settings. |
 | hazeremoval | 1, 3 | Smoothing for the haze removal module. The parameters are strength and distance. |
-| demosaic | 3, 6 | Copy demosaic module settings. |
-| highlights | 2, 4 | Smoothing for the highlights module. |
+| demosaic | 3, 6, 8 | Copy demosaic module settings. |
+| highlights | 2, 4, 5 | Smoothing for the highlights module. |
 | lens | 5, 10 | Copy lens correction module settings. |
 
 #### Parameters
@@ -449,14 +449,14 @@ python3 -m twine upload --repository testpypi dist/*
 
 ---
 
-## Fork notes: darktable 5.6.2 support (2026-12)
+## Fork notes: darktable 5.8.0 support (2026-12)
 
 This is a refreshed fork of dtlapse, updated for current darktable.
 
 ### Supported darktable version
 
 Module parameter definitions have been updated and verified against
-darktable 5.6.2. Supported modversions for every module are listed
+darktable 5.8.0. Supported modversions for every module are listed
 in the Reference section above (old modversions remain supported
 as before).
 

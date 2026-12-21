@@ -31,6 +31,28 @@
     false
    ],
    "cformat": "ifiiiffffifi"
+  },
+  {
+   "modversion": 8,
+   "iop_order": 8.0,
+   "smooth": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "cformat": "ifiiiffffififfi"
   }
  ],
  "help": "Copy demosaic settings.",

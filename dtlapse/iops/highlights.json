@@ -31,6 +31,23 @@
     true
    ],
    "cformat": "ifffffiiffif"
+  },
+  {
+   "modversion": 5,
+   "iop_order": 4.0,
+   "smooth": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "cformat": "ifffiiffif"
   }
  ],
  "help": "Smoothing for the highlight reconstruction module. The parameters are mode, blendL, blendC, blendh and clip.",
